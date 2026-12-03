@@ -55,5 +55,16 @@ window.MK_CONFIG = {
     CART: "mk_cart",
     ORDERS: "mk_orders",
     ADMIN_NAME: "mk_admin_name"
-  }
+  },
+  // DEMO ONLY: shows a "Demo logins" panel on the sign-in page with the five
+  // demo accounts. Set to false (and delete DEMO_LOGINS) before real launch —
+  // these credentials are printed on the page by design.
+  SHOW_DEMO_LOGINS: true,
+  DEMO_LOGINS: [
+    { username: "demo1", phone: "09990000001", password: "0NXVX8oIrkzD" },
+    { username: "demo2", phone: "09990000002", password: "GEgJix5YRqKA" },
+    { username: "demo3", phone: "09990000003", password: "r5A1If2A32VY" },
+    { username: "demo4", phone: "09990000004", password: "KE89hR1ieLdO" },
+    { username: "demo5", phone: "09990000005", password: "EoTF8-gfGbQT" }
+  ]
 };

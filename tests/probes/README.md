@@ -34,6 +34,7 @@ node tests/probes/verify-rebuild.mjs
 | `check-customer-budget.mjs` | Customer sign-in answers 401 with a visible attempts-left budget |
 | `e2e-new-features.mjs` | Kitchen queue FIFO + "Move to preparing", customer removal with typed confirmation (anonymization + audit) |
 | `verify-menu-confirm.mjs` | Menu Studio save confirmation: old → new values shown, Escape cancels and restores, Enter confirms and saves, no dialog stacking, dish restored afterwards |
+| `verify-demo-logins.mjs` | Sign-in page: password eye reveals/hides with highlight, demo-logins panel lists all 5 accounts, tap-to-fill works, filled credentials sign in |
 
 ## Support scripts
 

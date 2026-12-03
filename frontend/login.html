@@ -29,12 +29,34 @@
       width: 30px; height: 30px;
       border: 0; border-radius: 8px;
       background: transparent;
-      color: color-mix(in srgb, var(--white) 55%, transparent);
+      color: color-mix(in srgb, var(--white) 82%, transparent);
       cursor: pointer;
       transition: color .4s, background .4s;
     }
     .pass-toggle:hover { color: var(--yellow); background: color-mix(in srgb, var(--white) 8%, transparent); }
+    .pass-toggle.is-on { color: var(--yellow); }
     .pass-toggle svg { width: 15px; height: 15px; }
+    .demo-logins {
+      margin-top: 16px; padding: 12px 12px 8px;
+      border: 1px dashed color-mix(in srgb, var(--yellow) 45%, transparent);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--yellow) 7%, transparent);
+    }
+    .demo-logins-title {
+      margin: 0 0 8px; color: var(--yellow);
+      font-size: 9px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase;
+    }
+    .demo-login {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; padding: 7px 9px; margin-bottom: 5px;
+      border: 0; border-radius: 8px; background: color-mix(in srgb, var(--white) 5%, transparent);
+      color: var(--white); cursor: pointer; text-align: left;
+      font: inherit; transition: background .3s;
+    }
+    .demo-login:hover { background: color-mix(in srgb, var(--yellow) 16%, transparent); }
+    .demo-login b { font-size: 12px; font-weight: 700; }
+    .demo-login span { color: color-mix(in srgb, var(--white) 55%, transparent); font-size: 10.5px; font-weight: 600; }
+    .demo-login-note { margin: 2px 0 6px; color: color-mix(in srgb, var(--white) 45%, transparent); font-size: 10px; }
     .pass-meter { display: flex; align-items: center; gap: 8px; margin: -6px 0 12px; }
     .pass-meter i { flex: 1; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--navy) 12%, transparent); transition: background .25s var(--ease); display: block; }
     .pass-meter span { font-size: 10px; font-weight: 700; letter-spacing: .4px; color: var(--muted-soft); min-width: 52px; text-align: right; }
@@ -445,8 +467,35 @@
           var showing = input.type === "text";
           input.type = showing ? "password" : "text";
           toggle.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+          toggle.classList.toggle("is-on", !showing);
         });
       });
+
+      // Demo logins panel (development aid). Hidden by flipping
+      // SHOW_DEMO_LOGINS to false in js/config.js before real launch.
+      if (window.MK_CONFIG.SHOW_DEMO_LOGINS && Array.isArray(window.MK_CONFIG.DEMO_LOGINS)) {
+        var loginPanel = document.getElementById("panel-login");
+        var loginForm = document.getElementById("customer-form");
+        var demoBox = document.createElement("div");
+        demoBox.className = "demo-logins";
+        demoBox.innerHTML =
+          '<p class="demo-logins-title">Demo logins</p>' +
+          '<p class="demo-login-note">Tap an account to fill the form, then sign in.</p>' +
+          window.MK_CONFIG.DEMO_LOGINS.map(function (account) {
+            return '<button type="button" class="demo-login" data-phone="' + account.phone + '" data-password="' + account.password + '">' +
+              '<b>' + account.username + '</b><span>' + account.phone + ' · ' + account.password + '</span></button>';
+          }).join("");
+        loginForm.parentNode.insertBefore(demoBox, loginForm.nextSibling);
+        demoBox.addEventListener("click", function (event) {
+          var row = event.target.closest(".demo-login");
+          if (!row) return;
+          document.getElementById("c-phone").value = row.getAttribute("data-phone");
+          document.getElementById("c-pass").value = row.getAttribute("data-password");
+          document.getElementById("c-phone").dispatchEvent(new Event("input", { bubbles: true }));
+          document.getElementById("c-pass").dispatchEvent(new Event("input", { bubbles: true }));
+          document.getElementById("login-error").textContent = "";
+        });
+      }
 
       function saveCustomer(data) {
         try {
