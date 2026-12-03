@@ -4,11 +4,11 @@ import { fileURLToPath } from "node:url";
 const db = await open({ filename: fileURLToPath(new URL("../../backend/database.sqlite", import.meta.url)), driver: sqlite3.Database });
 
 // 1. Probe/test orders: pre-launch, every order that is not part of the
-//    labelled demo datasets (MK-DEMO seed + is_demo analytics set) is probe
-//    junk — including real-looking ones placed by probes as demo accounts.
+//    labelled demo dataset (all seeded orders are numbered MK-DEMO-*) is
+//    probe junk — including admin-preview test orders (is_demo, no account).
 const victims = await db.all(
   `SELECT id, order_number, customer_id, is_demo FROM orders
-    WHERE order_number NOT LIKE 'MK-DEMO-%' AND is_demo = 0`
+    WHERE order_number NOT LIKE 'MK-DEMO-%'`
 );
 console.log("probe/test orders to delete:", victims.length);
 for (const v of victims.slice(0, 60)) console.log("  del", v.id, v.order_number, "cust=" + v.customer_id, "demo=" + v.is_demo);

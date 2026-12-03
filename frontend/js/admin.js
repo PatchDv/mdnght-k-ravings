@@ -1105,15 +1105,39 @@
 
     const confirmBtn = scrim.querySelector("#save-confirm");
     const cancelBtn = scrim.querySelector("#save-cancel");
-    const close = () => scrim.remove();
-    const onConfirm = async () => {
+    let decided = false;
+    // Keyboard is handled on the DOCUMENT in the capture phase: Enter confirms
+    // and Escape cancels no matter where focus sits (even in an editor input
+    // behind the scrim), and stopPropagation keeps the editor's own Escape
+    // handler from closing it out from under the dialog.
+    const onKey = (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        event.stopPropagation();
+        onConfirm();
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        onCancel();
+      }
+    };
+    document.addEventListener("keydown", onKey, true);
+    const close = () => {
+      document.removeEventListener("keydown", onKey, true);
+      scrim.remove();
+    };
+    const onConfirm = () => {
+      if (decided) return;
+      decided = true;
       confirmBtn.disabled = true;
       cancelBtn.disabled = true;
       confirmBtn.textContent = "Saving...";
       close();
-      await proceed();
+      proceed();
     };
     const onCancel = () => {
+      if (decided) return;
+      decided = true;
       close();
       cancel();
     };
@@ -1122,18 +1146,6 @@
     scrim.addEventListener("click", (event) => {
       if (event.target === scrim) onCancel();
     });
-    // Capture phase: Escape here must cancel the dialog, not close the whole
-    // editor (the editor's own Escape handler listens on the document).
-    scrim.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        onConfirm();
-      } else if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        onCancel();
-      }
-    }, true);
     window.setTimeout(() => confirmBtn?.focus(), 60);
   }
 
@@ -1191,6 +1203,10 @@
   }
 
   function closeEditor(silent = false) {
+    // If the editor closes for any reason while a save confirmation is on
+    // screen, the confirmation goes with it — an orphaned scrim would block
+    // the whole board.
+    document.querySelectorAll(".save-confirm-scrim").forEach((el) => el.remove());
     if (!els.editorModal || silent) {
       els.editorModal?.classList.remove("is-open");
       els.editorModal?.setAttribute("aria-hidden", "true");

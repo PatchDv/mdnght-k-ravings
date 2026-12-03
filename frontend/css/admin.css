@@ -2476,6 +2476,9 @@ img[src*="logokrave"] { object-fit: cover; border-radius: 50%; }
   z-index: 1200;
   display: grid;
   gap: 8px;
+  /* Toasts are display-only: they must never swallow a click aimed at a
+     button underneath (e.g. the editor's Save changes). */
+  pointer-events: none;
   width: min(330px, calc(100vw - 36px));
 }
 
