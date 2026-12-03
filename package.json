@@ -18,5 +18,8 @@
   },
   "devDependencies": {
     "puppeteer-core": "^25.19.0"
+  },
+  "overrides": {
+    "tar": "8.1.0"
   }
 }

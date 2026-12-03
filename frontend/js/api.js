@@ -115,10 +115,6 @@ window.MK_API = (function () {
     adminAddExpense: (payload) =>
       request("/admin/expenses", { method: "POST", body: payload }),
     adminDeleteExpense: (id) =>
-      request(`/admin/expenses/${id}`, { method: "DELETE" }),
-    adminSeedDemo: (reset) =>
-      request("/admin/seed-demo", { method: "POST", body: { reset: Boolean(reset) } }),
-    adminClearDemo: () =>
-      request("/admin/seed-demo", { method: "DELETE" })
+      request(`/admin/expenses/${id}`, { method: "DELETE" })
   };
 })();

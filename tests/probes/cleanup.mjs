@@ -3,13 +3,10 @@ import sqlite3 from "sqlite3";
 import { fileURLToPath } from "node:url";
 const db = await open({ filename: fileURLToPath(new URL("../../backend/database.sqlite", import.meta.url)), driver: sqlite3.Database });
 
-// 1. Probe/test orders: pre-launch, every order that is not part of the
-//    labelled demo dataset (all seeded orders are numbered MK-DEMO-*) is
-//    probe junk — including admin-preview test orders (is_demo, no account).
-const victims = await db.all(
-  `SELECT id, order_number, customer_id, is_demo FROM orders
-    WHERE order_number NOT LIKE 'MK-DEMO-%'`
-);
+// 1. Probe/test orders: PRE-LAUNCH ONLY. Every order in the database right
+//    now was placed by a probe, so this clears them all. Once real customers
+//    order, this script must not be run — it would delete real history.
+const victims = await db.all("SELECT id, order_number, customer_id, is_demo FROM orders");
 console.log("probe/test orders to delete:", victims.length);
 for (const v of victims.slice(0, 60)) console.log("  del", v.id, v.order_number, "cust=" + v.customer_id, "demo=" + v.is_demo);
 const ids = victims.map((v) => v.id);

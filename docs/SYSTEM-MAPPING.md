@@ -56,13 +56,9 @@ current source.
 
 ## 6. Five-minute demo script
 
-1. **Menu studio (CRUD)** — Kitchen board → Menu: add a dish ("Demo Tteokbokki", ₱99), edit its price to ₱109, then delete it. Past orders referencing a dish are kept: deletion archives instead of destroying.
-2. **Database** — open `backend/database.sqlite` in DB Browser for SQLite: show the 11 tables, the `orders` / `order_items` relationship, and the indexes tab. Rows created during this demo are marked `is_demo = 1` (or are admin test orders) so real numbers stay clean.
-3. **Order flow** — place an order from the storefront (sign in as one of the five demo accounts — see the launch notes, not this file, for credentials), watch it appear on the board's "Next up to cook" card (FIFO queue), quote the delivery fee (₱10/15/20, ₱400+ free), then move it Confirmed → Preparing → Delivering → Delivered. Each change SMS-notifies the customer and appends to `admin_audit`.
-4. **Profit report** — Kitchen board → Profit: today / 7-day / 14-day revenue, cost, and profit with best sellers, computed live by the aggregation traversal.
-5. **Customers** — Kitchen board → Customers: records built from real orders, per-customer revenue, order history drill-down, and *Remove record* (typed confirmation) which anonymizes the customer but keeps every order for revenue history.
-6. **Cleanup** — Profit → *Remove demo data* (and delete any test order rows) so the database is left clean for grading.
-
-> Note: rows created for the demo are flagged `is_demo` in the `orders` /
-> `expenses` tables, and the Profit view has a "Remove demo" action that clears
-> them in one click.
+1. **Menu studio (CRUD)** - Kitchen board -> Menu: add a dish ("Demo Tteokbokki", 99 pesos), edit its price to 109 pesos, then delete it. Past orders referencing a dish are kept: deletion archives instead of destroying.
+2. **Database** - open `backend/database.sqlite` in DB Browser for SQLite: show the 11 tables, the `orders` / `order_items` relationship, and the indexes tab. Orders placed during this demo are real records - the dashboard fills with them live.
+3. **Order flow** - place an order from the storefront (sign in as one of the five demo accounts - see the launch notes, not this file, for credentials), watch it appear on the board's "Next up to cook" card (FIFO queue), quote the delivery fee (10/15/20 pesos, 400+ free), then move it Confirmed -> Preparing -> Delivering -> Delivered. Each change SMS-notifies the customer and appends to `admin_audit`.
+4. **Profit report** - Kitchen board -> Profit: today / 7-day / 14-day revenue, cost, and profit with best sellers, computed live by the aggregation traversal.
+5. **Customers** - Kitchen board -> Customers: records built from real orders, per-customer revenue, order history drill-down, and *Remove record* (typed confirmation) which anonymizes the customer but keeps every order for revenue history.
+6. **Cleanup** - orders placed during practice remain in the record by design (order history is never deleted). For a truly clean start, restore the pre-launch database backup taken on 2026-12-03.

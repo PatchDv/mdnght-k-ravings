@@ -220,7 +220,7 @@ Minimum for production: `NODE_ENV=production`, `ALLOWED_ORIGIN=https://yourdomai
 
 ## Demo data
 
-Two labelled demo datasets keep the board presentable without touching real numbers: four first-run sample orders (`MK-DEMO-1001` through `MK-DEMO-1004`) and a larger analytics demo dataset (35 days of delivered orders plus expenses, flagged `is_demo = 1`) that the Profit view can seed and clear with its Remove demo action. Delete the database file to start completely fresh.
+The dashboard starts at zero — every statistic is computed live from the database, and no sample sales, customers, or revenue are seeded. Five demo customer accounts exist purely for trying the storefront (they hold no admin access); their credentials are not stored in this repository. Deleting `backend/database.sqlite` and restarting resets everything to a fresh install.
 
 ## Production notes
 

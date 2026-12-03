@@ -528,7 +528,7 @@
     const container = $("#best-sellers");
     if (!container) return;
     if (!items.length) {
-      container.innerHTML = `<div class="panel-empty"><strong>No best sellers yet</strong><p>Place a few sample orders to see what Madapdap loves.</p></div>`;
+      container.innerHTML = `<div class="panel-empty"><strong>No best sellers yet</strong><p>This fills in as real orders come in.</p></div>`;
       return;
     }
 
@@ -1595,30 +1595,6 @@ async function loadProfit(force = false) {
       if (!pill || pill.classList.contains("is-active")) return;
       state.profitFilter = pill.dataset.profitFilter;
       await loadProfit(true);
-    });
-
-    $("#profit-seed-demo")?.addEventListener("click", async () => {
-      try {
-        await API.adminSeedDemo(true);
-        showToast("Demo data seeded. See it in Profit → demo mode.");
-        state.overview = null;
-        await loadData({ silent: true });
-        await loadProfit(true);
-      } catch (error) {
-        showToast(error?.message || "Could not seed demo data.", "error");
-      }
-    });
-
-    $("#profit-clear-demo")?.addEventListener("click", async () => {
-      try {
-        await API.adminClearDemo();
-        showToast("Demo data cleared.");
-        state.overview = null;
-        await loadData({ silent: true });
-        await loadProfit(true);
-      } catch (error) {
-        showToast(error?.message || "Could not clear demo data.", "error");
-      }
     });
 
     $("#expense-add")?.addEventListener("click", async () => {

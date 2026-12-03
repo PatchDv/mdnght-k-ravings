@@ -19,6 +19,15 @@ const ok = (name, cond, extra = "") => {
   if (!cond) fail++;
 };
 
+// storefront: no horizontal overflow at common phone widths
+for (const width of [360, 375, 390, 414]) {
+  await p.setViewport({ width, height: 844, isMobile: true, hasTouch: true });
+  await p.goto("http://localhost:3000/index.html", { waitUntil: "networkidle2" });
+  await new Promise((r) => setTimeout(r, 900));
+  const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  ok(`storefront fits at ${width}px`, overflow <= 0, `${overflow}px overflow`);
+}
+
 // login: mobile layout fits, toggle works
 await p.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
 await p.goto("http://localhost:3000/staff-portal-x7k2", { waitUntil: "networkidle2" });
