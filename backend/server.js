@@ -82,6 +82,14 @@ const allowedOrigins = new Set(
     env.allowedOrigin
   ].filter(Boolean)
 );
+// file:// pages (the OneDrive/disk mirror) send either Origin: null or
+// Origin: file:// depending on browser and flags. That mode talks to a local
+// dev server only, so both are accepted outside production; a live site stays
+// strictly same-origin.
+if (!env.isProd) {
+  allowedOrigins.add("null");
+  allowedOrigins.add("file://");
+}
 app.use(cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.has(origin)) return callback(null, true);

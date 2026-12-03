@@ -16,12 +16,20 @@ window.MK_API = (function () {
       headers["X-CSRF-Token"] = readCookie("mk_admin_csrf");
     }
 
-    const response = await fetch(`${base}${path}`, {
-      method,
-      headers,
-      credentials: "same-origin",
-      body: options.body === undefined ? undefined : JSON.stringify(options.body)
-    });
+    let response;
+    try {
+      response = await fetch(`${base}${path}`, {
+        method,
+        headers,
+        credentials: "same-origin",
+        body: options.body === undefined ? undefined : JSON.stringify(options.body)
+      });
+    } catch {
+      // The network itself failed (server not running, offline, asleep).
+      // Browsers throw the opaque "Failed to fetch" — replace it everywhere
+      // with one message a human can act on.
+      throw new Error("Can't reach the kitchen server. Start it with npm start, then try again.");
+    }
 
     let payload = null;
     try {
